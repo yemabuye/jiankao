@@ -3926,6 +3926,8 @@
       }
 
       function resultEventKey(row) { return `${row.date}|${normalizeTime(row.time)}|${row.subject}`; }
+      // 导出表格的列键：同一天、同一开始时间共用一列，结束时间或科目差异留在表头里体现
+      function resultSlotKey(row) { return `${row.date}|${(normalizeTime(row.time) || '').split('-')[0]}`; }
 
       function displayExamDate(date) {
         try {
@@ -3941,23 +3943,37 @@
         const grades = [...new Set(state.result.map(row => row.grade))].filter(grade => allowed.includes(gradeNumber(grade))).sort((a,b) => gradeRank(a)-gradeRank(b));
         if (!grades.length) return `<div class="template-empty">本次没有${department}监考安排</div>`;
         const year = state.result[0]?.date?.slice(0,4) || new Date().getFullYear();
+        // 与导出 Excel 一致：同一天、同一开始时间共用一列，各年级块的表头只显示本年级自己的科目和时间
+        const globalSlots = [];
+        const seenSlot = new Set();
+        grades.forEach(grade => {
+          state.result.filter(row => row.grade === grade).forEach(row => {
+            const key = resultSlotKey(row);
+            if (seenSlot.has(key)) return;
+            seenSlot.add(key);
+            globalSlots.push({ date: row.date, startTime: (normalizeTime(row.time) || '').split('-')[0], key });
+          });
+        });
+        globalSlots.sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+        const dateGroups = [];
+        globalSlots.forEach(slot => {
+          const previous = dateGroups.at(-1);
+          if (previous?.date === slot.date) previous.count++;
+          else dateGroups.push({ date: slot.date, count: 1 });
+        });
+        const headDates = dateGroups.map(group => `<th colspan="${group.count}"><input class="cell-date" type="date" value="${esc(group.date)}" data-date="${esc(group.date)}" title="${esc(displayExamDate(group.date))}"></th>`).join('');
         const blocks = grades.map(grade => {
           const rows = state.result.filter(row => row.grade === grade);
-          const eventMap = new Map();
-          rows.forEach(row => eventMap.set(resultEventKey(row), { date: row.date, time: row.time, subject: row.subject }));
-          const events = [...eventMap.values()].sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.subject.localeCompare(b.subject,'zh-CN'));
+          const slots = globalSlots;
           const rooms = [...new Set(rows.map(row => row.className))].sort((a,b) => a.localeCompare(b,'zh-CN',{numeric:true}));
-          const dateGroups = [];
-          events.forEach(event => {
-            const previous = dateGroups.at(-1);
-            if (previous?.date === event.date) previous.count++;
-            else dateGroups.push({ date: event.date, count: 1 });
-          });
-          const headDates = dateGroups.map(group => `<th colspan="${group.count}"><input class="cell-date" type="date" value="${esc(group.date)}" data-date="${esc(group.date)}" title="${esc(displayExamDate(group.date))}"></th>`).join('');
-          const headEvents = events.map(event => `<th class="exam-cell"><span class="subject-badge ${subjectBadgeClass(event.subject)}">${esc(event.subject)}</span><br><input class="cell-time" type="text" value="${esc(event.time)}" data-date="${esc(event.date)}" data-time="${esc(normalizeTime(event.time))}" data-subject="${esc(event.subject)}" data-grade="${esc(grade)}"></th>`).join('');
+          const headEvents = slots.map(slot => {
+            const event = rows.find(row => resultSlotKey(row) === slot.key);
+            if (!event) return '<th class="exam-cell empty-slot">空</th>';
+            return `<th class="exam-cell"><span class="subject-badge ${subjectBadgeClass(event.subject)}">${esc(event.subject)}</span><br><input class="cell-time" type="text" value="${esc(event.time)}" data-date="${esc(event.date)}" data-time="${esc(normalizeTime(event.time))}" data-subject="${esc(event.subject)}" data-grade="${esc(grade)}"></th>`;
+          }).join('');
           const body = rooms.map((room, roomIndex) => {
-            const cells = events.map(event => {
-              const assignment = rows.find(row => row.className === room && resultEventKey(row) === `${event.date}|${normalizeTime(event.time)}|${event.subject}`);
+            const cells = slots.map(slot => {
+              const assignment = rows.find(row => row.className === room && resultSlotKey(row) === slot.key);
               if (!assignment) return '<td></td>';
               const hasReserve = assignment.teachers.some(assigned => state.teachers.find(teacher => teacher.id === assigned.id || teacher.name === assigned.name)?.monitorGrade === 'reserve');
               const cellNames = assignment.teachers.length > 1 ? `${assignment.teachers[0].name}（主） / ${assignment.teachers[1].name}（副）` : assignment.teachers.map(teacher => teacher.name).join(' / ');
@@ -4554,21 +4570,22 @@
       function addDepartmentWorksheet(workbook, name, allowedGrades, department) {
         const worksheet = workbook.addWorksheet(name, { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
         const grades = [...new Set(state.result.map(row => row.grade))].filter(grade => allowedGrades.includes(gradeNumber(grade))).sort((a,b) => gradeRank(a)-gradeRank(b));
-        // ★ 全局统一列集：该部门所有年级出现过的「日期+时段+科目」汇总排序，各年级块共用同一套列。
-        //   这样各年级的日期表头落在同一列上，纵向能对齐；
-        //   某个年级没有某个时段的考试时，那一列在它自己的块里留空（中间留个空），后面的列也不会被挤歪。
-        const globalEvents = [];
-        const seenEvent = new Set();
+        // ★ 全局统一列集：同一天、同一开始时间共用一列，结束时间或科目差异在表头里体现。
+        //   各年级块共享同一套列；某年级没有这场考试时那一列留空并纵向合并，纵向对齐不错位。
+        const globalSlots = [];
+        const seenSlot = new Set();
         grades.forEach(grade => {
           state.result.filter(row => row.grade === grade).forEach(row => {
-            const key = resultEventKey(row);
-            if (seenEvent.has(key)) return;
-            seenEvent.add(key);
-            globalEvents.push({ date: row.date, time: row.time, subject: row.subject });
+            const key = resultSlotKey(row);
+            if (seenSlot.has(key)) return;
+            seenSlot.add(key);
+            globalSlots.push({ date: row.date, startTime: (normalizeTime(row.time) || '').split('-')[0], key });
           });
         });
-        globalEvents.sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.subject.localeCompare(b.subject,'zh-CN'));
-        const totalColumns = Math.max(4, 3 + globalEvents.length);
+        globalSlots.sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+        // 表头按「当前年级」显示自己的科目和起止时间，同一列不同年级时间不同时各自准确，不会混写
+        const headerLabels = [];
+        const totalColumns = Math.max(4, 3 + globalSlots.length);
         const year = state.result[0]?.date?.slice(0,4) || new Date().getFullYear();
         worksheet.mergeCells(1, 1, 1, totalColumns);
         const title = worksheet.getCell(1,1); title.value = `${year}年考试监考安排表（${department}）`; title.font = { name:'微软雅黑', size:16, bold:true }; title.alignment = { horizontal:'center', vertical:'middle' };
@@ -4577,16 +4594,15 @@
         if (!grades.length) worksheet.getCell(cursor,1).value = `本次无${department}安排`;
         grades.forEach(grade => {
           const rows = state.result.filter(row => row.grade === grade);
-          // 统一列集下，本年级没有考试的时段那一列自然留空
-          const events = globalEvents;
+          const slots = globalSlots;
           const rooms = [...new Set(rows.map(row => row.className))].sort((a,b) => a.localeCompare(b,'zh-CN',{numeric:true}));
           worksheet.mergeCells(cursor,1,cursor+1,1); worksheet.getCell(cursor,1).value = '年级';
           worksheet.mergeCells(cursor,2,cursor+1,2); worksheet.getCell(cursor,2).value = '考场';
           worksheet.mergeCells(cursor,3,cursor+1,3); worksheet.getCell(cursor,3).value = '监考教室';
           let column = 4;
-          for (let index = 0; index < events.length;) {
-            const date = events[index].date; let count = 1;
-            while (events[index+count]?.date === date) count++;
+          for (let index = 0; index < slots.length;) {
+            const date = slots[index].date; let count = 1;
+            while (slots[index+count]?.date === date) count++;
             if (count > 1) worksheet.mergeCells(cursor,column,cursor,column+count-1);
             worksheet.getCell(cursor,column).value = displayExamDate(date);
             column += count; index += count;
@@ -4594,11 +4610,16 @@
           const firstRoomRow = cursor + 2;
           const lastRow = firstRoomRow + Math.max(rooms.length,1) - 1;
           // 这个年级没有考试的时段 → 表头写「空」，并纵向合并到本年级块底部，一眼看出那年段没这场考试
-          events.forEach((event,index) => {
+          slots.forEach((slot,index) => {
             const col = index + 4;
-            const hasExam = rows.some(row => resultEventKey(row) === `${event.date}|${normalizeTime(event.time)}|${event.subject}`);
-            if (hasExam) worksheet.getCell(cursor+1,col).value = `${event.subject}\n${event.time}`;
-            else {
+            const inSlot = rows.filter(row => resultSlotKey(row) === slot.key);
+            if (inSlot.length) {
+              const subjects = [...new Set(inSlot.map(row => row.subject))].join(' / ');
+              const times = [...new Set(inSlot.map(row => normalizeTime(row.time)))].join(' / ');
+              const label = `${subjects}\n${times}`;
+              worksheet.getCell(cursor+1,col).value = label;
+              headerLabels.push(label);
+            } else {
               worksheet.getCell(cursor+1,col).value = '空';
               if (lastRow > cursor+1) worksheet.mergeCells(cursor+1,col,lastRow,col);
             }
@@ -4608,16 +4629,16 @@
             const roomRow = rows.find(row => row.className === room);
             worksheet.getCell(excelRow,2).value = room;
             worksheet.getCell(excelRow,3).value = roomRow ? (roomRow.classroom || '') : '';
-            events.forEach((event,eventIndex) => {
-              const assignment = rows.find(row => row.className === room && resultEventKey(row) === `${event.date}|${normalizeTime(event.time)}|${event.subject}`);
-              worksheet.getCell(excelRow,eventIndex+4).value = assignment ? (assignment.teachers.length > 1 ? `${assignment.teachers[0].name}（主） / ${assignment.teachers[1].name}（副）` : assignment.teachers.map(teacher => teacher.name).join(' / ')) : '';
+            slots.forEach((slot,slotIndex) => {
+              const assignment = rows.find(row => row.className === room && resultSlotKey(row) === slot.key);
+              worksheet.getCell(excelRow,slotIndex+4).value = assignment ? (assignment.teachers.length > 1 ? `${assignment.teachers[0].name}（主） / ${assignment.teachers[1].name}（副）` : assignment.teachers.map(teacher => teacher.name).join(' / ')) : '';
             });
           });
           if (rooms.length > 1) worksheet.mergeCells(firstRoomRow,1,firstRoomRow+rooms.length-1,1);
           worksheet.getCell(firstRoomRow,1).value = grade;
           for (let rowNumber = cursor; rowNumber <= lastRow; rowNumber++) {
-            worksheet.getRow(rowNumber).height = rowNumber <= cursor+1 ? 34 : 28;
-            for (let col = 1; col <= events.length+3; col++) styleExcelCell(worksheet.getCell(rowNumber,col), rowNumber <= cursor+1);
+            worksheet.getRow(rowNumber).height = rowNumber <= cursor+1 ? 42 : 28;
+            for (let col = 1; col <= slots.length+3; col++) styleExcelCell(worksheet.getCell(rowNumber,col), rowNumber <= cursor+1);
           }
           cursor = lastRow + 2;
         });
@@ -4627,7 +4648,9 @@
         const patrol = patrolNames(departmentKey);
         worksheet.mergeCells(cursor,1,cursor,totalColumns); worksheet.getCell(cursor,1).value = `巡考教师：${patrol.length ? patrol.join('、') : '暂无'}`; styleExcelCell(worksheet.getCell(cursor,1), true); cursor++;
         worksheet.getColumn(1).width = 12; worksheet.getColumn(2).width = 15; worksheet.getColumn(3).width = 18;
-        for (let column = 4; column <= totalColumns; column++) worksheet.getColumn(column).width = 24;
+        const visualWidth = text => [...String(text)].reduce((n,ch) => n + (ch.charCodeAt(0) > 255 ? 2 : 1), 0);
+        const maxSlotWidth = Math.max(24, ...headerLabels.flatMap(label => label.split('\n').map(line => Math.ceil(visualWidth(line) + 4))));
+        for (let column = 4; column <= totalColumns; column++) worksheet.getColumn(column).width = Math.min(46, maxSlotWidth);
         worksheet.pageSetup.printArea = `A1:${excelColumnName(totalColumns)}${Math.max(cursor-1,3)}`;
         worksheet.views = [{ state:'frozen', ySplit:1 }];
       }
