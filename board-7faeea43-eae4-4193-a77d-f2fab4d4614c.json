@@ -1,0 +1,2135 @@
+{
+ "id": "7faeea43-eae4-4193-a77d-f2fab4d4614c",
+ "title": "监考表 2026/12/22",
+ "data": {
+  "rows": [
+   {
+    "cum": {
+     "高赛": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "二年级",
+    "subject": "数学",
+    "teachers": [
+     "高赛"
+    ],
+    "className": "02",
+    "classroom": "二（2）班",
+    "sessionId": "mxoaa8xr-xo3dedt"
+   },
+   {
+    "cum": {
+     "张雪梅": 3
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "二年级",
+    "subject": "数学",
+    "teachers": [
+     "张雪梅"
+    ],
+    "className": "04",
+    "classroom": "二（4）班",
+    "sessionId": "mxoaa8xs-jfnrpt8"
+   },
+   {
+    "cum": {
+     "邓芸": 4
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "二年级",
+    "subject": "英语",
+    "teachers": [
+     "邓芸"
+    ],
+    "className": "05",
+    "classroom": "二（5）班",
+    "sessionId": "mxoaa8xs-co95b31"
+   },
+   {
+    "cum": {
+     "袁小然": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "二年级",
+    "subject": "语文",
+    "teachers": [
+     "袁小然"
+    ],
+    "className": "05",
+    "classroom": "二（5）班",
+    "sessionId": "mxoaa8xs-12ulfea"
+   },
+   {
+    "cum": {
+     "芶丽梅": 5
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "三年级",
+    "subject": "数学",
+    "teachers": [
+     "芶丽梅"
+    ],
+    "className": "03",
+    "classroom": "三（3）班",
+    "sessionId": "mxoaa8xs-pnsw0r8"
+   },
+   {
+    "cum": {
+     "华晓琼": 2
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "二年级",
+    "subject": "数学",
+    "teachers": [
+     "华晓琼"
+    ],
+    "className": "03",
+    "classroom": "二（3）班",
+    "sessionId": "mxoaa8xs-cyn9zm6"
+   },
+   {
+    "cum": {
+     "华晓琼": 2
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "二年级",
+    "subject": "英语",
+    "teachers": [
+     "华晓琼"
+    ],
+    "className": "02",
+    "classroom": "二（2）班",
+    "sessionId": "mxoaa8xs-2cq779q"
+   },
+   {
+    "cum": {
+     "刘海霞": 3
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "二年级",
+    "subject": "语文",
+    "teachers": [
+     "刘海霞"
+    ],
+    "className": "01",
+    "classroom": "二（1）班",
+    "sessionId": "mxoaa8xs-kdc8il3"
+   },
+   {
+    "cum": {
+     "韩易良": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "六年级",
+    "subject": "数学",
+    "teachers": [
+     "韩易良"
+    ],
+    "className": "03",
+    "classroom": "三（2）班楼上",
+    "sessionId": "mxoaa8xs-quh4igf"
+   },
+   {
+    "cum": {
+     "王丽梅": 3
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "二年级",
+    "subject": "语文",
+    "teachers": [
+     "王丽梅"
+    ],
+    "className": "02",
+    "classroom": "二（2）班",
+    "sessionId": "mxoaa8xs-ckyy3wp"
+   },
+   {
+    "cum": {
+     "邓芸": 4
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "二年级",
+    "subject": "数学",
+    "teachers": [
+     "邓芸"
+    ],
+    "className": "05",
+    "classroom": "二（5）班",
+    "sessionId": "mxoaa8xs-jgiek1b"
+   },
+   {
+    "cum": {
+     "金晓艳": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "二年级",
+    "subject": "语文",
+    "teachers": [
+     "金晓艳"
+    ],
+    "className": "03",
+    "classroom": "二（3）班",
+    "sessionId": "mxoaa8xs-998uvzg"
+   },
+   {
+    "cum": {
+     "飞梓淞": 4
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "二年级",
+    "subject": "英语",
+    "teachers": [
+     "飞梓淞"
+    ],
+    "className": "01",
+    "classroom": "二（1）班",
+    "sessionId": "mxoaa8xs-riqxr5v"
+   },
+   {
+    "cum": {
+     "飞梓淞": 4
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "二年级",
+    "subject": "语文",
+    "teachers": [
+     "飞梓淞"
+    ],
+    "className": "04",
+    "classroom": "二（4）班",
+    "sessionId": "mxoaa8xs-66nnbnv"
+   },
+   {
+    "cum": {
+     "李明恩": 5
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "二年级",
+    "subject": "数学",
+    "teachers": [
+     "李明恩"
+    ],
+    "className": "01",
+    "classroom": "二（1）班",
+    "sessionId": "mxoaa8xs-5ppg4ii"
+   },
+   {
+    "cum": {
+     "李咏河": 5
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "三年级",
+    "subject": "数学",
+    "teachers": [
+     "李咏河"
+    ],
+    "className": "05",
+    "classroom": "三（3）班楼上",
+    "sessionId": "mxoaa8xs-6odpods"
+   },
+   {
+    "cum": {
+     "芶丽梅": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "三年级",
+    "subject": "英语",
+    "teachers": [
+     "芶丽梅"
+    ],
+    "className": "03",
+    "classroom": "三（3）班",
+    "sessionId": "mxoaa8xs-ysz0r5b"
+   },
+   {
+    "cum": {
+     "庄分莲": 4
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "三年级",
+    "subject": "语文",
+    "teachers": [
+     "庄分莲"
+    ],
+    "className": "01",
+    "classroom": "三（1）班",
+    "sessionId": "mxoaa8xs-b2npcvn"
+   },
+   {
+    "cum": {
+     "禹佳雪": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "三年级",
+    "subject": "英语",
+    "teachers": [
+     "禹佳雪"
+    ],
+    "className": "01",
+    "classroom": "三（1）班",
+    "sessionId": "mxoaa8xs-llc33vl"
+   },
+   {
+    "cum": {
+     "许双": 5
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "三年级",
+    "subject": "数学",
+    "teachers": [
+     "许双"
+    ],
+    "className": "04",
+    "classroom": "三（4）班",
+    "sessionId": "mxoaa8xs-65z4r6t"
+   },
+   {
+    "cum": {
+     "李咏河": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "三年级",
+    "subject": "英语",
+    "teachers": [
+     "李咏河"
+    ],
+    "className": "04",
+    "classroom": "三（4）班",
+    "sessionId": "mxoaa8xs-txxiscd"
+   },
+   {
+    "cum": {
+     "尹慧": 4
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "三年级",
+    "subject": "数学",
+    "teachers": [
+     "尹慧"
+    ],
+    "className": "01",
+    "classroom": "三（1）班",
+    "sessionId": "mxoaa8xs-3c0zifa"
+   },
+   {
+    "cum": {
+     "顾倩羽": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "三年级",
+    "subject": "英语",
+    "teachers": [
+     "顾倩羽"
+    ],
+    "className": "05",
+    "classroom": "三（3）班楼上",
+    "sessionId": "mxoaa8xs-unq96lk"
+   },
+   {
+    "cum": {
+     "顾倩羽": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "三年级",
+    "subject": "语文",
+    "teachers": [
+     "顾倩羽"
+    ],
+    "className": "02",
+    "classroom": "三（2）班",
+    "sessionId": "mxoaa8xs-gbbwn1y"
+   },
+   {
+    "cum": {
+     "李平安": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "李平安"
+    ],
+    "className": "005",
+    "classroom": "七（4）班",
+    "sessionId": "mxoaa8xs-ickg9i4"
+   },
+   {
+    "cum": {
+     "禹佳雪": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "三年级",
+    "subject": "语文",
+    "teachers": [
+     "禹佳雪"
+    ],
+    "className": "04",
+    "classroom": "三（4）班",
+    "sessionId": "mxoaa8xs-f5sj37n"
+   },
+   {
+    "cum": {
+     "许双": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "三年级",
+    "subject": "英语",
+    "teachers": [
+     "许双"
+    ],
+    "className": "02",
+    "classroom": "三（2）班",
+    "sessionId": "mxoaa8xs-dssuolq"
+   },
+   {
+    "cum": {
+     "庄分莲": 4
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "三年级",
+    "subject": "数学",
+    "teachers": [
+     "庄分莲"
+    ],
+    "className": "02",
+    "classroom": "三（2）班",
+    "sessionId": "mxoaa8xs-j8rtsj2"
+   },
+   {
+    "cum": {
+     "尹慧": 4
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "三年级",
+    "subject": "语文",
+    "teachers": [
+     "尹慧"
+    ],
+    "className": "03",
+    "classroom": "三（3）班",
+    "sessionId": "mxoaa8xs-lx3af5l"
+   },
+   {
+    "cum": {
+     "盛国恩": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "五年级",
+    "subject": "数学",
+    "teachers": [
+     "盛国恩"
+    ],
+    "className": "03",
+    "classroom": "五（1）班楼上",
+    "sessionId": "mxoaa8xs-dgfot7a"
+   },
+   {
+    "cum": {
+     "阳明正": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "三年级",
+    "subject": "语文",
+    "teachers": [
+     "阳明正"
+    ],
+    "className": "05",
+    "classroom": "三（3）班楼上",
+    "sessionId": "mxoaa8xs-us7k65c"
+   },
+   {
+    "cum": {
+     "何梦柔": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "物理+化学（合卷）",
+    "teachers": [
+     "何梦柔"
+    ],
+    "className": "005",
+    "classroom": "物理实验室",
+    "sessionId": "mxoaa8xs-xhnoccv"
+   },
+   {
+    "cum": {
+     "杨露": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "四年级",
+    "subject": "数学",
+    "teachers": [
+     "杨露"
+    ],
+    "className": "01",
+    "classroom": "四（1）班",
+    "sessionId": "mxoaa8xs-zbyfw1i"
+   },
+   {
+    "cum": {
+     "张卓雅": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "四年级",
+    "subject": "英语",
+    "teachers": [
+     "张卓雅"
+    ],
+    "className": "02",
+    "classroom": "四（2）班",
+    "sessionId": "mxoaa8xs-1zckety"
+   },
+   {
+    "cum": {
+     "涂艳艳": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "四年级",
+    "subject": "语文",
+    "teachers": [
+     "涂艳艳"
+    ],
+    "className": "03",
+    "classroom": "五（2）班楼上",
+    "sessionId": "mxoaa8xs-njff1dp"
+   },
+   {
+    "cum": {},
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "史维"
+    ],
+    "className": "004",
+    "classroom": "七（3）班旁",
+    "sessionId": "mxoaa8xs-fw016pr"
+   },
+   {
+    "cum": {
+     "李明恩": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "四年级",
+    "subject": "语文",
+    "teachers": [
+     "李明恩"
+    ],
+    "className": "01",
+    "classroom": "四（1）班",
+    "sessionId": "mxoaa8xs-58lh2bg"
+   },
+   {
+    "cum": {
+     "李永杰": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "李永杰"
+    ],
+    "className": "006",
+    "classroom": "七（5）班",
+    "sessionId": "mxoaa8xs-34q7mgi"
+   },
+   {
+    "cum": {
+     "龚海仙": 4
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "四年级",
+    "subject": "数学",
+    "teachers": [
+     "龚海仙"
+    ],
+    "className": "02",
+    "classroom": "四（2）班",
+    "sessionId": "mxoaa8xs-vn15no2"
+   },
+   {
+    "cum": {
+     "张雨": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "六年级",
+    "subject": "英语",
+    "teachers": [
+     "张雨"
+    ],
+    "className": "03",
+    "classroom": "三（2）班楼上",
+    "sessionId": "mxoaa8xs-jymdayp"
+   },
+   {
+    "cum": {
+     "黄小": 3
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "六年级",
+    "subject": "语文",
+    "teachers": [
+     "黄小"
+    ],
+    "className": "02",
+    "classroom": "六（2）班",
+    "sessionId": "mxoaa8xs-6kobodm"
+   },
+   {
+    "cum": {
+     "杨露": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "四年级",
+    "subject": "英语",
+    "teachers": [
+     "杨露"
+    ],
+    "className": "03",
+    "classroom": "五（2）班楼上",
+    "sessionId": "mxoaa8xs-r4paxlm"
+   },
+   {
+    "cum": {
+     "李颖": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:00",
+    "grade": "四年级",
+    "subject": "语文",
+    "teachers": [
+     "李颖"
+    ],
+    "className": "02",
+    "classroom": "四（2）班",
+    "sessionId": "mxoaa8xs-yogj6jf"
+   },
+   {
+    "cum": {
+     "杨文娇": 3
+    },
+    "date": "2026-12-28",
+    "time": "10:10-11:30",
+    "grade": "四年级",
+    "subject": "数学",
+    "teachers": [
+     "杨文娇"
+    ],
+    "className": "03",
+    "classroom": "五（2）班楼上",
+    "sessionId": "mxoaa8xs-05n6jwi"
+   },
+   {
+    "cum": {
+     "楚晓姣": 4
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "五年级",
+    "subject": "数学",
+    "teachers": [
+     "楚晓姣"
+    ],
+    "className": "01",
+    "classroom": "五（1）班",
+    "sessionId": "mxoaa8xs-o8ko1it"
+   },
+   {
+    "cum": {
+     "楚晓姣": 4
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "五年级",
+    "subject": "英语",
+    "teachers": [
+     "楚晓姣"
+    ],
+    "className": "02",
+    "classroom": "五（2）班",
+    "sessionId": "mxoaa8xs-6o79ot9"
+   },
+   {
+    "cum": {
+     "贝仕秀": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "五年级",
+    "subject": "数学",
+    "teachers": [
+     "贝仕秀"
+    ],
+    "className": "02",
+    "classroom": "五（2）班",
+    "sessionId": "mxoaa8xs-mrrev85"
+   },
+   {
+    "cum": {
+     "左明鑫": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "二年级",
+    "subject": "英语",
+    "teachers": [
+     "左明鑫"
+    ],
+    "className": "04",
+    "classroom": "二（4）班",
+    "sessionId": "mxoaa8xs-aa4xggf"
+   },
+   {
+    "cum": {
+     "李晓芬": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "五年级",
+    "subject": "语文",
+    "teachers": [
+     "李晓芬"
+    ],
+    "className": "02",
+    "classroom": "五（2）班",
+    "sessionId": "mxoaa8xs-nu367g1"
+   },
+   {
+    "cum": {
+     "晋雪梅": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "六年级",
+    "subject": "数学",
+    "teachers": [
+     "晋雪梅"
+    ],
+    "className": "02",
+    "classroom": "六（2）班",
+    "sessionId": "mxoaa8xs-h5rtn26"
+   },
+   {
+    "cum": {
+     "盛国恩": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "五年级",
+    "subject": "语文",
+    "teachers": [
+     "盛国恩"
+    ],
+    "className": "01",
+    "classroom": "五（1）班",
+    "sessionId": "mxoaa8xs-58omzl1"
+   },
+   {
+    "cum": {
+     "晋雪梅": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "六年级",
+    "subject": "英语",
+    "teachers": [
+     "晋雪梅"
+    ],
+    "className": "01",
+    "classroom": "六（1）班",
+    "sessionId": "mxoaa8xs-jr9a365"
+   },
+   {
+    "cum": {
+     "李璠": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "五年级",
+    "subject": "语文",
+    "teachers": [
+     "李璠"
+    ],
+    "className": "03",
+    "classroom": "五（1）班楼上",
+    "sessionId": "mxoaa8xs-8k3ihm5"
+   },
+   {
+    "cum": {
+     "贝仕秀": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "五年级",
+    "subject": "英语",
+    "teachers": [
+     "贝仕秀"
+    ],
+    "className": "03",
+    "classroom": "五（1）班楼上",
+    "sessionId": "mxoaa8xs-joqm2rf"
+   },
+   {
+    "cum": {
+     "柳雨婷": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:30-12:10",
+    "grade": "六年级",
+    "subject": "数学",
+    "teachers": [
+     "柳雨婷"
+    ],
+    "className": "01",
+    "classroom": "六（1）班",
+    "sessionId": "mxoaa8xs-hbyysts"
+   },
+   {
+    "cum": {
+     "魏文芳": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "六年级",
+    "subject": "英语",
+    "teachers": [
+     "魏文芳"
+    ],
+    "className": "02",
+    "classroom": "六（2）班",
+    "sessionId": "mxoaa8xs-g3fzhd4"
+   },
+   {
+    "cum": {
+     "魏文芳": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "六年级",
+    "subject": "语文",
+    "teachers": [
+     "魏文芳"
+    ],
+    "className": "03",
+    "classroom": "三（2）班楼上",
+    "sessionId": "mxoaa8xs-bu7v8wl"
+   },
+   {
+    "cum": {
+     "阳明正": 5
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "二年级",
+    "subject": "英语",
+    "teachers": [
+     "阳明正"
+    ],
+    "className": "03",
+    "classroom": "二（3）班",
+    "sessionId": "mxoaa8xs-bu5xfwb"
+   },
+   {
+    "cum": {
+     "张雨": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:20-10:20",
+    "grade": "六年级",
+    "subject": "语文",
+    "teachers": [
+     "张雨"
+    ],
+    "className": "01",
+    "classroom": "六（1）班",
+    "sessionId": "mxoaa8xs-s6tcfd8"
+   },
+   {
+    "cum": {
+     "李晓芬": 6
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "五年级",
+    "subject": "英语",
+    "teachers": [
+     "李晓芬"
+    ],
+    "className": "01",
+    "classroom": "五（1）班",
+    "sessionId": "mxoaa8xs-xnkkgvf"
+   },
+   {
+    "cum": {
+     "王丽萍": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "王丽萍"
+    ],
+    "className": "004",
+    "classroom": "七（3）班旁",
+    "sessionId": "mxoaa8xs-beb4gor"
+   },
+   {
+    "cum": {
+     "李永杰": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "李永杰"
+    ],
+    "className": "004",
+    "classroom": "七（3）班旁",
+    "sessionId": "mxoaa8xs-183u2l7"
+   },
+   {
+    "cum": {
+     "陈志凤": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "陈志凤"
+    ],
+    "className": "005",
+    "classroom": "七（4）班",
+    "sessionId": "mxoaa8xs-amgj8ee"
+   },
+   {
+    "cum": {
+     "李璠": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "八年级",
+    "subject": "英语",
+    "teachers": [
+     "李璠"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-9dc4zwx"
+   },
+   {
+    "cum": {},
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "土蕊"
+    ],
+    "className": "005",
+    "classroom": "七（4）班",
+    "sessionId": "mxoaa8xs-13b97li"
+   },
+   {
+    "cum": {
+     "王琪涵": 5
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "王琪涵"
+    ],
+    "className": "001",
+    "classroom": "七（1）班",
+    "sessionId": "mxoaa8xs-9bb6jje"
+   },
+   {
+    "cum": {
+     "鲁娜": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "鲁娜"
+    ],
+    "className": "001",
+    "classroom": "七（1）班",
+    "sessionId": "mxoaa8xs-yohrop1"
+   },
+   {
+    "cum": {
+     "张卓雅": 5
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "张卓雅"
+    ],
+    "className": "006",
+    "classroom": "七（5）班",
+    "sessionId": "mxoaa8xs-l8398es"
+   },
+   {
+    "cum": {
+     "王丽萍": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "王丽萍"
+    ],
+    "className": "006",
+    "classroom": "七（5）班",
+    "sessionId": "mxoaa8xs-8w8u962"
+   },
+   {
+    "cum": {
+     "鲁娜": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "鲁娜"
+    ],
+    "className": "002",
+    "classroom": "七（2）班",
+    "sessionId": "mxoaa8xs-gfz0801"
+   },
+   {
+    "cum": {},
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "土蕊"
+    ],
+    "className": "002",
+    "classroom": "七（2）班",
+    "sessionId": "mxoaa8xs-uyy0e2h"
+   },
+   {
+    "cum": {
+     "李平安": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "李平安"
+    ],
+    "className": "005",
+    "classroom": "七（4）班",
+    "sessionId": "mxoaa8xs-4aeimy5"
+   },
+   {
+    "cum": {
+     "韩易良": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "韩易良"
+    ],
+    "className": "001",
+    "classroom": "七（1）班",
+    "sessionId": "mxoaa8xs-1vy1bzy"
+   },
+   {
+    "cum": {
+     "李聆语": 3
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "李聆语"
+    ],
+    "className": "004",
+    "classroom": "七（3）班旁",
+    "sessionId": "mxoaa8xs-4oru2jc"
+   },
+   {
+    "cum": {
+     "张丽娜": 5
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "张丽娜"
+    ],
+    "className": "003",
+    "classroom": "七（3）班",
+    "sessionId": "mxoaa8xs-93oy8q6"
+   },
+   {
+    "cum": {
+     "张寿丽": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "张寿丽"
+    ],
+    "className": "002",
+    "classroom": "七（2）班",
+    "sessionId": "mxoaa8xs-rp16057"
+   },
+   {
+    "cum": {
+     "王正娇": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "王正娇"
+    ],
+    "className": "002",
+    "classroom": "七（2）班",
+    "sessionId": "mxoaa8xs-qofpvn0"
+   },
+   {
+    "cum": {
+     "梁潇": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "梁潇"
+    ],
+    "className": "003",
+    "classroom": "七（3）班",
+    "sessionId": "mxoaa8xs-ema2gfc"
+   },
+   {
+    "cum": {
+     "李杭燚": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "七年级",
+    "subject": "数学",
+    "teachers": [
+     "李杭燚"
+    ],
+    "className": "004",
+    "classroom": "七（3）班旁",
+    "sessionId": "mxoaa8xs-p0wyx4w"
+   },
+   {
+    "cum": {
+     "张寿丽": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "张寿丽"
+    ],
+    "className": "003",
+    "classroom": "七（3）班",
+    "sessionId": "mxoaa8xs-8owhcd6"
+   },
+   {
+    "cum": {
+     "邓明鹏": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "邓明鹏"
+    ],
+    "className": "002",
+    "classroom": "七（2）班",
+    "sessionId": "mxoaa8xs-wyxl590"
+   },
+   {
+    "cum": {
+     "陈志凤": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "陈志凤"
+    ],
+    "className": "006",
+    "classroom": "七（5）班",
+    "sessionId": "mxoaa8xs-01kzvyx"
+   },
+   {
+    "cum": {
+     "梁潇": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "梁潇"
+    ],
+    "className": "003",
+    "classroom": "七（3）班",
+    "sessionId": "mxoaa8xs-73dpid5"
+   },
+   {
+    "cum": {
+     "赵丝瑞": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:40-12:05",
+    "grade": "八年级",
+    "subject": "物理",
+    "teachers": [
+     "赵丝瑞"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-2cle0jw"
+   },
+   {
+    "cum": {
+     "曾可": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "曾可"
+    ],
+    "className": "001",
+    "classroom": "七（1）班",
+    "sessionId": "mxoaa8xs-xilfl35"
+   },
+   {
+    "cum": {
+     "王正娇": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "七年级",
+    "subject": "英语",
+    "teachers": [
+     "王正娇"
+    ],
+    "className": "005",
+    "classroom": "七（4）班",
+    "sessionId": "mxoaa8xs-o9pli7x"
+   },
+   {
+    "cum": {
+     "曾可": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "七年级",
+    "subject": "语文",
+    "teachers": [
+     "曾可"
+    ],
+    "className": "006",
+    "classroom": "七（5）班",
+    "sessionId": "mxoaa8xs-nsmtkwk"
+   },
+   {
+    "cum": {
+     "邓明鹏": 5
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "邓明鹏"
+    ],
+    "className": "003",
+    "classroom": "七（3）班",
+    "sessionId": "mxoaa8xs-cd42cvh"
+   },
+   {
+    "cum": {
+     "隋赵双": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "八年级",
+    "subject": "数学",
+    "teachers": [
+     "隋赵双"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-qh0pa5v"
+   },
+   {
+    "cum": {
+     "张秘芳": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "八年级",
+    "subject": "英语",
+    "teachers": [
+     "张秘芳"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-9w58dc1"
+   },
+   {
+    "cum": {
+     "王宁": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "八年级",
+    "subject": "语文",
+    "teachers": [
+     "王宁"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-x7577p3"
+   },
+   {
+    "cum": {
+     "王丽莎": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "八年级",
+    "subject": "数学",
+    "teachers": [
+     "王丽莎"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-kt7t598"
+   },
+   {
+    "cum": {
+     "罗伊选": 5
+    },
+    "date": "2026-12-28",
+    "time": "10:40-12:05",
+    "grade": "八年级",
+    "subject": "物理",
+    "teachers": [
+     "罗伊选"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-lezmh7o"
+   },
+   {
+    "cum": {
+     "王坤": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "王坤"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-8b18b0e"
+   },
+   {
+    "cum": {
+     "赵晓梅": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "八年级",
+    "subject": "语文",
+    "teachers": [
+     "赵晓梅"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-518dwx0"
+   },
+   {
+    "cum": {
+     "侯亚琼": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "侯亚琼"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-y3worc9"
+   },
+   {
+    "cum": {
+     "侯亚琼": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "八年级",
+    "subject": "语文",
+    "teachers": [
+     "侯亚琼"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-swdzfnt"
+   },
+   {
+    "cum": {
+     "王宁": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "八年级",
+    "subject": "数学",
+    "teachers": [
+     "王宁"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-a442we8"
+   },
+   {
+    "cum": {
+     "罗伊选": 5
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "八年级",
+    "subject": "数学",
+    "teachers": [
+     "罗伊选"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-thsatle"
+   },
+   {
+    "cum": {
+     "李杭燚": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "七年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "李杭燚"
+    ],
+    "className": "001",
+    "classroom": "七（1）班",
+    "sessionId": "mxoaa8xs-tm1i9z6"
+   },
+   {
+    "cum": {
+     "王丽莎": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:40-12:05",
+    "grade": "八年级",
+    "subject": "物理",
+    "teachers": [
+     "王丽莎"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-waucbes"
+   },
+   {
+    "cum": {
+     "邓玲": 4
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "八年级",
+    "subject": "数学",
+    "teachers": [
+     "邓玲"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-0c8dhoh"
+   },
+   {
+    "cum": {
+     "许毓": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "八年级",
+    "subject": "语文",
+    "teachers": [
+     "许毓"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-bpjb8vf"
+   },
+   {
+    "cum": {
+     "高赛": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "高赛"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-f2it3zr"
+   },
+   {
+    "cum": {
+     "王月鹏": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "八年级",
+    "subject": "语文",
+    "teachers": [
+     "王月鹏"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-gvc37v2"
+   },
+   {
+    "cum": {
+     "张秘芳": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:40-12:05",
+    "grade": "八年级",
+    "subject": "物理",
+    "teachers": [
+     "张秘芳"
+    ],
+    "className": "003",
+    "classroom": "八（3）班",
+    "sessionId": "mxoaa8xs-j9fjavi"
+   },
+   {
+    "cum": {
+     "彭明芬": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "彭明芬"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-rl3ijy5"
+   },
+   {
+    "cum": {
+     "赵丝瑞": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "八年级",
+    "subject": "英语",
+    "teachers": [
+     "赵丝瑞"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-rh11iv6"
+   },
+   {
+    "cum": {
+     "胡永山": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "胡永山"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-g9e8dmb"
+   },
+   {
+    "cum": {
+     "胡永山": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "胡永山"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-jxxe8uc"
+   },
+   {
+    "cum": {
+     "隋赵双": 6
+    },
+    "date": "2026-12-28",
+    "time": "10:40-12:05",
+    "grade": "八年级",
+    "subject": "物理",
+    "teachers": [
+     "隋赵双"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-jnblppj"
+   },
+   {
+    "cum": {
+     "袁小然": 5
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "八年级",
+    "subject": "英语",
+    "teachers": [
+     "袁小然"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-nhplquq"
+   },
+   {
+    "cum": {
+     "赵晓梅": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "赵晓梅"
+    ],
+    "className": "004",
+    "classroom": "八（4）班",
+    "sessionId": "mxoaa8xs-3yg0k41"
+   },
+   {
+    "cum": {
+     "彭明芬": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "彭明芬"
+    ],
+    "className": "001",
+    "classroom": "八（1）班",
+    "sessionId": "mxoaa8xs-z92dnl9"
+   },
+   {
+    "cum": {
+     "王月鹏": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "王月鹏"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-4ztl7f5"
+   },
+   {
+    "cum": {
+     "涂艳艳": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "八年级",
+    "subject": "英语",
+    "teachers": [
+     "涂艳艳"
+    ],
+    "className": "002",
+    "classroom": "八（2）班",
+    "sessionId": "mxoaa8xs-1bn3nd0"
+   },
+   {
+    "cum": {
+     "王俪运": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "九年级",
+    "subject": "数学",
+    "teachers": [
+     "王俪运"
+    ],
+    "className": "004",
+    "classroom": "九（4）班",
+    "sessionId": "mxoaa8xs-od4qnh1"
+   },
+   {
+    "cum": {
+     "金晓艳": 5
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "九年级",
+    "subject": "英语",
+    "teachers": [
+     "金晓艳"
+    ],
+    "className": "001",
+    "classroom": "九（1）班",
+    "sessionId": "mxoaa8xs-fvooei6"
+   },
+   {
+    "cum": {
+     "王俪运": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "九年级",
+    "subject": "英语",
+    "teachers": [
+     "王俪运"
+    ],
+    "className": "003",
+    "classroom": "九（3）班",
+    "sessionId": "mxoaa8xs-4ysq8gy"
+   },
+   {
+    "cum": {
+     "许毓": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "八年级",
+    "subject": "生物+地理（合卷）",
+    "teachers": [
+     "许毓"
+    ],
+    "className": "005",
+    "classroom": "生物实验室",
+    "sessionId": "mxoaa8xs-cvb0vj1"
+   },
+   {
+    "cum": {
+     "赵庆莉": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "赵庆莉"
+    ],
+    "className": "005",
+    "classroom": "物理实验室",
+    "sessionId": "mxoaa8xs-k56mcux"
+   },
+   {
+    "cum": {
+     "韩志敏": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "九年级",
+    "subject": "英语",
+    "teachers": [
+     "韩志敏"
+    ],
+    "className": "002",
+    "classroom": "九（2）班",
+    "sessionId": "mxoaa8xs-gfne1y5"
+   },
+   {
+    "cum": {
+     "柳雨婷": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "九年级",
+    "subject": "语文",
+    "teachers": [
+     "柳雨婷"
+    ],
+    "className": "002",
+    "classroom": "九（2）班",
+    "sessionId": "mxoaa8xs-1ihv426"
+   },
+   {
+    "cum": {
+     "朱露": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "朱露"
+    ],
+    "className": "003",
+    "classroom": "九（3）班",
+    "sessionId": "mxoaa8xs-8vfdpc1"
+   },
+   {
+    "cum": {
+     "左明鑫": 5
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "九年级",
+    "subject": "语文",
+    "teachers": [
+     "左明鑫"
+    ],
+    "className": "004",
+    "classroom": "九（4）班",
+    "sessionId": "mxoaa8xs-fc9335g"
+   },
+   {
+    "cum": {
+     "杨文娇": 3
+    },
+    "date": "2026-12-28",
+    "time": "13:30-14:30",
+    "grade": "四年级",
+    "subject": "英语",
+    "teachers": [
+     "杨文娇"
+    ],
+    "className": "01",
+    "classroom": "四（1）班",
+    "sessionId": "mxoaa8xs-45axklb"
+   },
+   {
+    "cum": {
+     "韩志敏": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "九年级",
+    "subject": "数学",
+    "teachers": [
+     "韩志敏"
+    ],
+    "className": "001",
+    "classroom": "九（1）班",
+    "sessionId": "mxoaa8xs-ysc7jw8"
+   },
+   {
+    "cum": {
+     "陈茜": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "物理+化学（合卷）",
+    "teachers": [
+     "陈茜"
+    ],
+    "className": "002",
+    "classroom": "九（2）班",
+    "sessionId": "mxoaa8xs-768h4gv"
+   },
+   {
+    "cum": {
+     "朱露": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "九年级",
+    "subject": "语文",
+    "teachers": [
+     "朱露"
+    ],
+    "className": "001",
+    "classroom": "九（1）班",
+    "sessionId": "mxoaa8xs-ueuotw3"
+   },
+   {
+    "cum": {
+     "王坤": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "物理+化学（合卷）",
+    "teachers": [
+     "王坤"
+    ],
+    "className": "001",
+    "classroom": "九（1）班",
+    "sessionId": "mxoaa8xs-dkro3sm"
+   },
+   {
+    "cum": {
+     "王祥秀": 6
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "九年级",
+    "subject": "数学",
+    "teachers": [
+     "王祥秀"
+    ],
+    "className": "003",
+    "classroom": "九（3）班",
+    "sessionId": "mxoaa8xs-9oyvpqq"
+   },
+   {
+    "cum": {
+     "赵皎": 4
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "物理+化学（合卷）",
+    "teachers": [
+     "赵皎"
+    ],
+    "className": "003",
+    "classroom": "九（3）班",
+    "sessionId": "mxoaa8xs-6xjxusw"
+   },
+   {
+    "cum": {
+     "苏吟湖": 5
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "九年级",
+    "subject": "数学",
+    "teachers": [
+     "苏吟湖"
+    ],
+    "className": "005",
+    "classroom": "物理实验室",
+    "sessionId": "mxoaa8xs-ypkxxav"
+   },
+   {
+    "cum": {
+     "陈茜": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "陈茜"
+    ],
+    "className": "004",
+    "classroom": "九（4）班",
+    "sessionId": "mxoaa8xs-5e21j6p"
+   },
+   {
+    "cum": {
+     "赵皎": 4
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "赵皎"
+    ],
+    "className": "001",
+    "classroom": "九（1）班",
+    "sessionId": "mxoaa8xs-lrdj144"
+   },
+   {
+    "cum": {
+     "王祥秀": 6
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "九年级",
+    "subject": "英语",
+    "teachers": [
+     "王祥秀"
+    ],
+    "className": "005",
+    "classroom": "物理实验室",
+    "sessionId": "mxoaa8xs-bufs6rv"
+   },
+   {
+    "cum": {
+     "刘万进": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "九年级",
+    "subject": "语文",
+    "teachers": [
+     "刘万进"
+    ],
+    "className": "005",
+    "classroom": "物理实验室",
+    "sessionId": "mxoaa8xs-il2gg5v"
+   },
+   {
+    "cum": {
+     "邓玲": 4
+    },
+    "date": "2026-12-29",
+    "time": "08:00-10:00",
+    "grade": "九年级",
+    "subject": "英语",
+    "teachers": [
+     "邓玲"
+    ],
+    "className": "004",
+    "classroom": "九（4）班",
+    "sessionId": "mxoaa8xs-xnc3ida"
+   },
+   {
+    "cum": {
+     "赵庆莉": 6
+    },
+    "date": "2026-12-28",
+    "time": "08:00-10:30",
+    "grade": "九年级",
+    "subject": "语文",
+    "teachers": [
+     "赵庆莉"
+    ],
+    "className": "003",
+    "classroom": "九（3）班",
+    "sessionId": "mxoaa8xs-5bl26v1"
+   },
+   {
+    "cum": {
+     "周荣慧": 5
+    },
+    "date": "2026-12-28",
+    "time": "14:00-16:00",
+    "grade": "九年级",
+    "subject": "数学",
+    "teachers": [
+     "周荣慧"
+    ],
+    "className": "002",
+    "classroom": "九（2）班",
+    "sessionId": "mxoaa8xs-knupiwa"
+   },
+   {
+    "cum": {
+     "何梦柔": 6
+    },
+    "date": "2026-12-27",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "历史+道德与法治（合卷）",
+    "teachers": [
+     "何梦柔"
+    ],
+    "className": "002",
+    "classroom": "九（2）班",
+    "sessionId": "mxoaa8xs-toyv37g"
+   },
+   {
+    "cum": {
+     "刘万进": 6
+    },
+    "date": "2026-12-28",
+    "time": "19:00-21:30",
+    "grade": "九年级",
+    "subject": "物理+化学（合卷）",
+    "teachers": [
+     "刘万进"
+    ],
+    "className": "004",
+    "classroom": "九（4）班",
+    "sessionId": "mxoaa8xs-axnrts7"
+   }
+  ],
+  "config": {}
+ },
+ "version": 55,
+ "updated_at": "2026-12-22T15:57:35.993+00:00"
+}
