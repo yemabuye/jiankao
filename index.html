@@ -3926,12 +3926,28 @@
       }
 
       function resultEventKey(row) { return `${row.date}|${normalizeTime(row.time)}|${row.subject}`; }
-      // 导出表格与网页预览的列键：同一学部、同一天、同一科目合为一列，
-      // 不同年级的起止时间在各自年级块的表头里分别体现。
-      // 例：小学数学二~四年级 10:10-11:30、五~六年级 10:30-12:10 合为一列；初中数学 14:00-16:00 独立一列。
+      // 导出表格与网页预览的列键：同一学部、同一天，按「开始时间」对齐；
+      // 同一科目跨时段也归并到该科目最早开始时间的那一列，表头按各年级块显示自己的科目与完整起止时间。
+      // 例：小学数学二~四年级 10:10-11:30 与五~六年级 10:30-12:10 合为一列；
+      //     12/28 晚间 18:50-21:20 的生物+地理、物理+化学（合卷）同属一列，各年级块表头各显示自己的科目。
+      let _slotKeyStateRef = null, _slotKeyMin = new Map();
+      function slotKeyMinMap() {
+        if (_slotKeyStateRef === state.result) return _slotKeyMin;
+        _slotKeyStateRef = state.result;
+        _slotKeyMin = new Map();
+        (state.result || []).forEach(r => {
+          const dept = gradeNumber(r.grade) <= 6 ? '小学部' : '中学部';
+          const k = `${dept}|${r.date}|${r.subject}`;
+          const s = (normalizeTime(r.time) || '').split('-')[0];
+          if (s && (!_slotKeyMin.has(k) || s < _slotKeyMin.get(k))) _slotKeyMin.set(k, s);
+        });
+        return _slotKeyMin;
+      }
       function resultSlotKey(row) {
         const dept = gradeNumber(row.grade) <= 6 ? '小学部' : '中学部';
-        return `${dept}|${row.date}|${row.subject}`;
+        const start = (normalizeTime(row.time) || '').split('-')[0];
+        const min = slotKeyMinMap().get(`${dept}|${row.date}|${row.subject}`);
+        return `${dept}|${row.date}|${min || start}`;
       }
 
       function displayExamDate(date) {
@@ -3948,7 +3964,7 @@
         const grades = [...new Set(state.result.map(row => row.grade))].filter(grade => allowed.includes(gradeNumber(grade))).sort((a,b) => gradeRank(a)-gradeRank(b));
         if (!grades.length) return `<div class="template-empty">本次没有${department}监考安排</div>`;
         const year = state.result[0]?.date?.slice(0,4) || new Date().getFullYear();
-        // 与导出 Excel 一致：同一学部、同一天、同一科目共用一列，各年级块的表头只显示本年级自己的科目和时间
+        // 与导出 Excel 一致：同一学部、同一天按开始时间对齐，同科目跨时段并到最早一列，各年级块表头显示本年级自己的科目和时间
         const globalSlots = [];
         const seenSlot = new Set();
         grades.forEach(grade => {
@@ -3956,7 +3972,7 @@
             const key = resultSlotKey(row);
             if (seenSlot.has(key)) return;
             seenSlot.add(key);
-            globalSlots.push({ date: row.date, startTime: (normalizeTime(row.time) || '').split('-')[0], key });
+            globalSlots.push({ date: row.date, startTime: key.split('|').pop(), key });
           });
         });
         globalSlots.sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
@@ -4575,7 +4591,7 @@
       function addDepartmentWorksheet(workbook, name, allowedGrades, department) {
         const worksheet = workbook.addWorksheet(name, { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
         const grades = [...new Set(state.result.map(row => row.grade))].filter(grade => allowedGrades.includes(gradeNumber(grade))).sort((a,b) => gradeRank(a)-gradeRank(b));
-        // ★ 全局统一列集：同一天、同一开始时间共用一列，结束时间或科目差异在表头里体现。
+        // ★ 全局统一列集：同一学部、同一天按开始时间对齐，同科目跨时段并到最早一列，科目/时间差异在表头里体现。
         //   各年级块共享同一套列；某年级没有这场考试时那一列留空并纵向合并，纵向对齐不错位。
         const globalSlots = [];
         const seenSlot = new Set();
@@ -4584,7 +4600,7 @@
             const key = resultSlotKey(row);
             if (seenSlot.has(key)) return;
             seenSlot.add(key);
-            globalSlots.push({ date: row.date, startTime: (normalizeTime(row.time) || '').split('-')[0], key });
+            globalSlots.push({ date: row.date, startTime: key.split('|').pop(), key });
           });
         });
         globalSlots.sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
