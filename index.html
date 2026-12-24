@@ -350,14 +350,25 @@
     .template-grade .assignment-cell.has-reserve { color: #8a5316; background: var(--accent-soft); }
     /* 拖拽换人：拖起后其余格子按"能否互换"标绿/标红 */
     .template-grade .assignment-cell.is-dragging { opacity: .35; outline: 2px dashed var(--brand); outline-offset: -2px; }
-    .template-grade .assignment-cell.drop-ok { background: #e6f6ec !important; color: #12633a !important; outline: 2px solid #1a7f37; outline-offset: -2px; }
-    .template-grade .assignment-cell.drop-bad { background: #fdecec !important; color: #a32626 !important; outline: 2px solid #cf222e; outline-offset: -2px; cursor: not-allowed; }
-    .template-grade .assignment-cell.drop-bad::after { content: ' ✕'; font-weight: 800; }
+    .template-grade .assignment-cell.drop-ok { background: #e6f6ec !important; color: #12633a !important; outline: 2px solid #1a7f37 !important; outline-offset: -2px; }
+    .template-grade .assignment-cell.drop-ok::after { content: ' ⇄'; font-weight: 800; }
+    .template-grade .assignment-cell.drop-bad { background: #ffe2e2 !important; color: #b91c1c !important; outline: 2px solid #dc2626 !important; outline-offset: -2px; cursor: not-allowed; }
+    .template-grade .assignment-cell.drop-bad::after {
+      content: '不能换 ✕';
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
     /* 同一老师时间重叠（含跨学部）的格子：显示出来，提醒管理员 */
     .template-grade .assignment-cell.time-conflict { background: #fdecec !important; color: #a32626 !important; outline: 2px solid #cf222e; outline-offset: -2px; }
     .template-grade .assignment-cell .cell-warn { font-weight: 800; color: #cf222e; }
 
-    .template-grade .assignment-cell.drop-ok::after { content: ' ⇄'; font-weight: 800; }
     /* 搜索老师后在监考表里高亮他监考的所有场次 */
     .template-grade .assignment-cell.search-hit { outline: 3px solid #f59e0b; outline-offset: -3px; background: #fff7e6; color: #92400e; box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
     /* 老师搜索结果卡片 */
@@ -4427,19 +4438,6 @@
         $$('.assignment-cell').forEach(cell => cell.classList.remove('is-dragging', 'drop-ok', 'drop-bad'));
       }
 
-      // 源格子里的人本来就"放错了"或与目标格时段冲突时，允许直接挪走，
-      // 而不是被"对方能不能接受"卡住——挪走之后原格空出来，提示重新安排即可。
-      function canMoveOut(rowA, rowB) {
-        const teacherA = (rowA.teachers || [])[0];
-        if (!teacherA) return false;
-
-        // A 挪到 rowB 会不会撞车（时间重叠就挪不了）
-        const aBusy = state.result.some(row => row.id !== rowA.id && row.id !== rowB.id &&
-          timeOverlap(row, rowB) && (row.teachers || []).some(t => t.name === teacherA.name));
-        if (aBusy) return false;
-        return true;
-      }
-
       function performSwap(idA, idB) {
         const rowA = state.result.find(row => row.id === idA);
         const rowB = state.result.find(row => row.id === idB);
@@ -4471,12 +4469,12 @@
           const target = state.result.find(row => row.id === id);
           if (!target) return;
           const reason = swapBlockReason(source, target);
-          const movable = reason && canMoveOut(source, target);
-          other.classList.add(reason && !movable ? 'drop-bad' : 'drop-ok');
+          // 只要不能换就整格标红，和实际放下时的判定完全一致；
+          // 不再出现「显示绿色可放、放下却提示不能调换」的情况。
+          other.classList.remove('drop-ok', 'drop-bad');
+          other.classList.add(reason ? 'drop-bad' : 'drop-ok');
           const who = source.teachers[0]?.name || '这位老师';
-          other.title = movable
-            ? `放开即把 ${who} 移到这里（原格会空出，需另行安排）`
-            : (reason ? `不能换：${reason}` : `放开即与 ${who} 互换`);
+          other.title = reason ? `不能换：${reason}` : `放开即与 ${who} 互换`;
         });
         if (event.dataTransfer) {
           event.dataTransfer.effectAllowed = 'move';
