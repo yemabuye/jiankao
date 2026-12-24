@@ -3948,7 +3948,7 @@
         const grades = [...new Set(state.result.map(row => row.grade))].filter(grade => allowed.includes(gradeNumber(grade))).sort((a,b) => gradeRank(a)-gradeRank(b));
         if (!grades.length) return `<div class="template-empty">本次没有${department}监考安排</div>`;
         const year = state.result[0]?.date?.slice(0,4) || new Date().getFullYear();
-        // 与导出 Excel 一致：同一天、同一开始时间共用一列，各年级块的表头只显示本年级自己的科目和时间
+        // 与导出 Excel 一致：同一学部、同一天、同一科目共用一列，各年级块的表头只显示本年级自己的科目和时间
         const globalSlots = [];
         const seenSlot = new Set();
         grades.forEach(grade => {
