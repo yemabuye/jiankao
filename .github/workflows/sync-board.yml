@@ -19,36 +19,37 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 从云端看板拉取最新数据并更新静态表
-        run: node <<'EOF'
-        const fs = require('fs');
-        const FN = 'https://nbstxnatuxaasvzmllpw.supabase.co/functions/v1/quick-processor';
-        const ID = '7faeea43-eae4-4193-a77d-f2fab4d4614c';
-        const OUT = 'board-' + ID + '.json';
-        (async () => {
-          let board = null;
-          for (let i = 0; i < 3; i++) {
-            try {
-              const r = await fetch(FN, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'getBoard', boardId: ID })
-              });
-              const d = await r.json();
-              if (d && d.board && d.board.data && Array.isArray(d.board.data.rows) && d.board.data.rows.length) {
-                board = d.board;
-                break;
-              }
-            } catch (e) {}
-            await new Promise(res => setTimeout(res, 2000));
-          }
-          if (!board) { console.log('云端看板暂不可用，保留现有静态表'); return; }
-          const next = JSON.stringify(board, null, 1);
-          const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-          if (next === prev) { console.log('静态表已是最新，无变化'); return; }
-          fs.writeFileSync(OUT, next, 'utf8');
-          console.log('已更新静态表 rows=' + board.data.rows.length + ' version=' + board.version);
-        })().catch(e => { console.log('同步跳过：' + e.message); });
-        EOF
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const FN = 'https://nbstxnatuxaasvzmllpw.supabase.co/functions/v1/quick-processor';
+          const ID = '7faeea43-eae4-4193-a77d-f2fab4d4614c';
+          const OUT = 'board-' + ID + '.json';
+          (async () => {
+            let board = null;
+            for (let i = 0; i < 3; i++) {
+              try {
+                const r = await fetch(FN, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'getBoard', boardId: ID })
+                });
+                const d = await r.json();
+                if (d && d.board && d.board.data && Array.isArray(d.board.data.rows) && d.board.data.rows.length) {
+                  board = d.board;
+                  break;
+                }
+              } catch (e) {}
+              await new Promise(res => setTimeout(res, 2000));
+            }
+            if (!board) { console.log('云端看板暂不可用，保留现有静态表'); return; }
+            const next = JSON.stringify(board, null, 1);
+            const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+            if (next === prev) { console.log('静态表已是最新，无变化'); return; }
+            fs.writeFileSync(OUT, next, 'utf8');
+            console.log('已更新静态表 rows=' + board.data.rows.length + ' version=' + board.version);
+          })().catch(e => { console.log('同步跳过：' + e.message); });
+          EOF
 
       - name: 有变化时提交
         run: |
