@@ -3926,8 +3926,13 @@
       }
 
       function resultEventKey(row) { return `${row.date}|${normalizeTime(row.time)}|${row.subject}`; }
-      // 导出表格的列键：同一天、同一开始时间共用一列，结束时间或科目差异留在表头里体现
-      function resultSlotKey(row) { return `${row.date}|${(normalizeTime(row.time) || '').split('-')[0]}`; }
+      // 导出表格与网页预览的列键：同一学部、同一天、同一科目合为一列，
+      // 不同年级的起止时间在各自年级块的表头里分别体现。
+      // 例：小学数学二~四年级 10:10-11:30、五~六年级 10:30-12:10 合为一列；初中数学 14:00-16:00 独立一列。
+      function resultSlotKey(row) {
+        const dept = gradeNumber(row.grade) <= 6 ? '小学部' : '中学部';
+        return `${dept}|${row.date}|${row.subject}`;
+      }
 
       function displayExamDate(date) {
         try {
