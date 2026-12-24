@@ -5414,8 +5414,10 @@
         if (!boardId) { showTeacherEmpty(); return; }
         await refreshOnline();
         if (onlineView.stopPoll) onlineView.stopPoll();
-        // 实时模式：定时从云端重读监考表与换班申请，老师换班后其他老师无需手动刷新
-        onlineView.stopPoll = onlineBackend.poll(boardId, () => refreshOnline());
+        // 静态表模式下不轮询云端；读不到静态表而回退云端时，才定时刷新
+        if (!onlineView.fromStatic) {
+          onlineView.stopPoll = onlineBackend.poll(boardId, () => refreshOnline());
+        }
       }
       function hideOnlineView() {
         if (onlineView.stopPoll) { onlineView.stopPoll(); onlineView.stopPoll = null; }
@@ -5425,8 +5427,20 @@
         if (!isTeacherMode()) { setBackendVisible(true); ensureBackendLogin(); }
         if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       }
-      // —— 实时模式：老师端一律直接读云端看板，换班后立即生效，不再读同域静态表 ——
+      // —— 静态表优先：老师端取表先读同域 board-<id>.json（github.io 国内可直连），读不到再回退 Supabase ——
+      //   静态表由 GitHub Actions 每 5 分钟从云端看板自动同步，无需人工上传
+      async function fetchBoardStatic(id) {
+        try {
+          const res = await fetch('./board-' + encodeURIComponent(id) + '.json', { cache: 'no-store' });
+          if (!res.ok) return null;
+          const j = await res.json();
+          if (j && j.data && Array.isArray(j.data.rows)) return j;
+          return null;
+        } catch (e) { return null; }
+      }
       async function loadBoard(id) {
+        const st = await fetchBoardStatic(id);
+        if (st && st.data && st.data.rows && st.data.rows.length) { onlineView.fromStatic = true; return st; }
         onlineView.fromStatic = false;
         return await onlineBackend.getBoard(id);
       }
