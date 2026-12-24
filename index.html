@@ -768,6 +768,47 @@
     #tableZoom .zoom-head h3 { margin: 0; font-size: 15px; }
     #tableZoom .zoom-body { overflow: auto; max-height: 82vh; padding: 14px; -webkit-overflow-scrolling: touch; }
     #tableZoom .zoom-body .jk-table { font-size: 15px; min-width: 560px; }
+
+    /* ===== 老师端：与编排台预览同款模板 + 表头吸顶 + 左侧列固定 ===== */
+    .od-tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #e9ece8; padding: 4px; border-radius: 12px; }
+    .od-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: #4b5563; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .od-tabs button.active { background: #fff; color: var(--brand-deep, #1f5f3f); box-shadow: 0 1px 4px rgba(0,0,0,.10); }
+    #onlineBoard .od-pane { max-height: calc(100vh - 230px); overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line-strong, #d8ded9); border-radius: 12px; background: #f8faf8; }
+    #onlineBoard .od-pane .template-board { padding: 0; background: transparent; }
+    #onlineBoard .od-pane .template-grade { margin-bottom: 0; border: 0; border-bottom: 2px solid var(--line-strong, #d8ded9); }
+    #onlineBoard .od-pane .template-grade:last-child { border-bottom: 0; }
+    #onlineBoard .od-pane .template-grade table { width: max-content; min-width: 100%; table-layout: fixed; }
+    #onlineBoard .od-pane .template-grade { --od-w1: 58px; --od-w2: 88px; --od-w3: 118px; --od-head-h: 44px; }
+    #onlineBoard .od-pane .template-grade thead { position: sticky; top: 0; z-index: 8; }
+    #onlineBoard .od-pane .template-grade thead tr { height: var(--od-head-h); }
+    #onlineBoard .od-pane .template-grade thead th { position: static; background: #edf3ef; white-space: nowrap; padding: 4px; }
+    #onlineBoard .od-pane .template-grade .od-subject-row { position: sticky; top: var(--od-head-h); z-index: 7; }
+    #onlineBoard .od-pane .template-grade .od-subject-row th { background: #edf3ef; }
+    #onlineBoard .od-pane .template-grade .od-grade-start td { border-top: 2px solid var(--line-strong, #d8ded9); }
+    #onlineBoard .od-pane .template-grade .grade-vertical { position: sticky; left: 0; z-index: 4; width: var(--od-w1); min-width: var(--od-w1); max-width: var(--od-w1); background: var(--brand-soft); }
+    #onlineBoard .od-pane .template-grade .room-column { position: sticky; left: var(--od-w1); z-index: 4; width: var(--od-w2); min-width: var(--od-w2); max-width: var(--od-w2); background: #fff; }
+    #onlineBoard .od-pane .template-grade .classroom-cell { position: sticky; left: calc(var(--od-w1) + var(--od-w2)); z-index: 4; width: var(--od-w3); min-width: var(--od-w3); max-width: var(--od-w3); background: #fff; }
+    #onlineBoard .od-pane .template-grade thead th.grade-vertical,
+    #onlineBoard .od-pane .template-grade thead th.room-column,
+    #onlineBoard .od-pane .template-grade thead th.classroom-cell,
+    #onlineBoard .od-pane .template-grade .od-subject-row th.grade-vertical,
+    #onlineBoard .od-pane .template-grade .od-subject-row th.room-column,
+    #onlineBoard .od-pane .template-grade .od-subject-row th.classroom-cell { z-index: 10; }
+    @media (max-width: 600px) {
+      #onlineBoard .od-pane .template-grade { --od-w1: 44px; --od-w2: 52px; --od-w3: 96px; }
+      #onlineBoard .od-pane .template-grade thead th[colspan] { text-align: left; padding-left: 8px; }
+      #onlineBoard .od-pane .template-grade .grade-vertical { font-size: 13px; }
+      #onlineBoard .od-pane .template-grade .room-column,
+      #onlineBoard .od-pane .template-grade .classroom-cell { font-size: 12px; padding-left: 2px; padding-right: 2px; }
+      #onlineBoard .od-pane .template-grade .exam-cell { min-width: 132px; }
+    }
+    #onlineBoard .od-pane .template-grade .od-time { display: inline-block; margin-top: 4px; font-size: 11.5px; color: #55635b; }
+    #onlineBoard .od-pane .template-grade .assignment-cell { font-weight: 600; }
+    #onlineBoard .od-pane .template-grade .assignment-cell.od-mine { background: #e0ecff; outline: 2px solid #4c7dff; outline-offset: -2px; color: #1d4ed8; }
+    #onlineBoard .od-pane .template-grade .assignment-cell .swap-link { display: inline-block; margin-top: 2px; font-size: 10.5px; color: #4c7dff; cursor: pointer; }
+    #onlineBoard .od-pane .template-grade .assignment-cell .od-other-name { display: block; }
+    #onlineBoard .od-pane .template-footer { margin: 0; border: 0; border-top: 1px solid #e2c692; border-radius: 0; }
+    #onlineBoard .od-workload { margin-top: 14px; padding: 10px 12px; background: #fff; border: 1px solid var(--line-strong, #d8ded9); border-radius: 12px; }
     .cloud-sync { margin-left: 8px; font-size: 12px; color: #6b7280; }
     .cloud-sync.ok { color: #2e8b57; }
     .cloud-sync.err { color: #ea6668; }
@@ -1468,6 +1509,7 @@
       <div id="onlineMineList" data-page-node-id="Y2hA1hEUnUEBuaDCarJT6f"></div>
     </div>
 
+    <div id="onlineDeptTabs" class="od-tabs" style="display:none"><button type="button" data-od="primary">小学部</button><button type="button" data-od="middle">初中部</button></div>
     <div id="onlineBoard" data-page-node-id="i1HWshhqC2OSBkl59AUHYO"></div>
 
     <dialog id="tableZoom" data-page-node-id="jkTableZoom">
@@ -5378,7 +5420,7 @@
       }
 
       // ---------- 在线视图 ----------
-      const onlineView = { boardId: null, board: null, swaps: [], identity: '', verifiedName: '', stopPoll: null };
+      const onlineView = { boardId: null, board: null, swaps: [], identity: '', verifiedName: '', stopPoll: null, deptTab: null };
       function isVerified() { return !!onlineView.identity && onlineView.verifiedName === onlineView.identity; }
 
       function renderOnlineAuth() {
@@ -5423,7 +5465,7 @@
         const isT = isTeacherMode();
         $('#onlineBackBtn').style.display = isT ? 'none' : '';
         $('#onlineHint').textContent = isT
-          ? '这是监考表页面：小学部、初中部各一张表，所有人打开就能看到全部安排，不用先选名字。想发起换班，先选「我是谁？」填一次手机号后四位验证，再点你自己场次上的「申请换班」即可。'
+          ? '这是监考表页面：点「小学部 / 初中部」切换查看，向下滚动时科目与时间会一直留在顶部，左右滑动时左侧年级、考场、监考教室固定。想发起换班，先选「我是谁？」填一次手机号后四位验证，再点你自己场次上的「申请换班」即可。'
           : '选择你的姓名后，你的场次会高亮显示；填一次手机号后四位完成验证，就能发起和处理换班。';
         $('#onlineView').style.display = 'block';
         $('#onlineAuthBar').style.display = 'none';
@@ -5518,69 +5560,96 @@
         if (mine && isVerified()) inner += `<span class="swap-link" data-swap-from="${esc(r.sessionId)}">申请换班</span>`;
         return `<td${cls}>${inner}</td>`;
       }
-      function buildInvigTable(dept, rows) {
-        const grades = GRADE_ORDER.filter(g => rows.some(r => r.grade === g));
-        const periods = [...new Set(rows.map(r => r.date + '|' + r.time + '|' + r.subject))].sort((a, b) => a.localeCompare(b));
-        const dates = [...new Set(periods.map(p => p.split('|')[0]))].sort();
-        const cell = {};
-        rows.forEach(r => { cell[r.grade + '|' + r.className + '|' + r.date + '|' + r.time + '|' + r.subject] = r; });
-        const dateLabel = rows.length ? formatDateLabel(rows[0].date) : '';
-        let h = `<div class="jk-section"><div class="jk-section-title">${dept === '小学' ? '小学部监考表' : '初中部监考表'}${dept === '小学' ? ` <span class="tag">${esc(dateLabel)}</span>` : ''}</div>`;
-        h += '<div class="jk-scroll"><table class="jk-table"><thead>';
-        if (dates.length > 1) {
-          h += '<tr><th class="col-room" rowspan="2">考场</th><th class="col-classroom" rowspan="2">监考教室</th>';
-          dates.forEach(d => {
-            const ps = periods.filter(p => p.startsWith(d + '|'));
-            h += `<th class="date-head" colspan="${ps.length}">${esc(formatDateLabel(d))}</th>`;
-          });
-          h += '</tr><tr>';
-          periods.forEach(p => { const [d, t, s] = p.split('|'); h += `<th>${esc(s)}<br><span style="font-weight:400;font-size:11px;color:#64748b">${esc(t)}</span></th>`; });
-          h += '</tr>';
-        } else {
-          h += '<tr><th class="col-room">考场</th><th class="col-classroom">监考教室</th>';
-          periods.forEach(p => { const [d, t, s] = p.split('|'); h += `<th>${esc(s)}<br><span style="font-weight:400;font-size:11px;color:#64748b">${esc(t)}</span></th>`; });
-          h += '</tr>';
-        }
-        h += '</thead><tbody>';
-        grades.forEach(g => {
-          const gradeRows = rows.filter(r => r.grade === g);
-          const rooms = [...new Set(gradeRows.map(r => r.className))].sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true }));
-          h += `<tr class="grp-row"><td colspan="${periods.length + 2}">${esc(g)}（${rooms.length} 个考场）</td></tr>`;
-          rooms.forEach(room => {
-            const rc = gradeRows.find(x => x.className === room);
-            h += `<tr><th class="col-room">${esc(room)}</th><td class="col-classroom">${esc((rc && rc.classroom) || '')}</td>`;
-            periods.forEach(p => {
-              const [d, t, s] = p.split('|');
-              const r = cell[g + '|' + room + '|' + d + '|' + t + '|' + s];
-              h += teacherCellHTML(r);
-            });
-            h += '</tr>';
+      // 老师端：与编排台预览同款模板（年级/考场/监考教室 + 科目徽章与时间），
+      // 只读，不显示编辑框；自己的场次高亮，验证后可点「申请换班」。
+      function buildOnlineTemplate(deptKey, rows) {
+        const department = deptKey === 'primary' ? '小学部' : '初中部';
+        const departmentKey = deptKey === 'primary' ? '小学部' : '中学部';
+        const allowed = deptKey === 'primary' ? [1,2,3,4,5,6] : [7,8,9];
+        const grades = [...new Set(rows.map(r => r.grade))].filter(g => allowed.includes(gradeNumber(g))).sort((a,b) => gradeRank(a)-gradeRank(b));
+        if (!grades.length) return '';
+        const year = rows[0]?.date?.slice(0,4) || new Date().getFullYear();
+        // 用当前看板数据算每科最早开始时间，同一科目跨时段并到最早一列（与编排台预览口径一致）
+        const minStart = new Map();
+        rows.forEach(r => {
+          const k = `${r.date}|${r.subject}`;
+          const s = (normalizeTime(r.time) || '').split('-')[0];
+          if (s && (!minStart.has(k) || s < minStart.get(k))) minStart.set(k, s);
+        });
+        const slotOf = r => `${r.date}|${minStart.get(`${r.date}|${r.subject}`) || (normalizeTime(r.time) || '').split('-')[0]}`;
+        const globalSlots = [];
+        const seenSlot = new Set();
+        grades.forEach(grade => {
+          rows.filter(r => r.grade === grade).forEach(row => {
+            const key = slotOf(row);
+            if (seenSlot.has(key)) return;
+            seenSlot.add(key);
+            globalSlots.push({ date: row.date, startTime: key.split('|').pop(), key });
           });
         });
-        h += '</tbody></table></div>';
-        h += '<div class="jk-tap-hint">← 左右滑动查看 · 点表格可放大</div></div>';
-        return h;
+        globalSlots.sort((a,b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+        const dateGroups = [];
+        globalSlots.forEach(slot => {
+          const previous = dateGroups.at(-1);
+          if (previous?.date === slot.date) previous.count++;
+          else dateGroups.push({ date: slot.date, count: 1 });
+        });
+        const headDates = dateGroups.map(g => `<th colspan="${g.count}">${esc(formatDateLabel(g.date))}</th>`).join('');
+        // 同一学部合成一张表：日期行吸顶，各年级的科目/时间表头在同一 tbody 内依次吸顶，
+        // 滚动到下一个年级时自然替换，避免出现两行表头叠在一起。
+        const blocks = grades.map((grade, gradeIndex) => {
+          const gRows = rows.filter(r => r.grade === grade);
+          const rooms = [...new Set(gRows.map(r => r.className))].sort((a,b) => a.localeCompare(b,'zh-CN',{numeric:true}));
+          const headEvents = globalSlots.map(slot => {
+            const event = gRows.find(r => slotOf(r) === slot.key);
+            if (!event) return '<th class="exam-cell empty-slot">空</th>';
+            return `<th class="exam-cell"><span class="subject-badge ${subjectBadgeClass(event.subject)}">${esc(event.subject)}</span><br><span class="od-time">${esc(event.time)}</span></th>`;
+          }).join('');
+          const headRow = `<tr class="od-subject-row"><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headEvents}</tr>`;
+          const body = rooms.map((room, roomIndex) => {
+            const cells = globalSlots.map(slot => {
+              const assignment = gRows.find(r => r.className === room && slotOf(r) === slot.key);
+              if (!assignment) return '<td></td>';
+              const names = (assignment.teachers || []).map(t =>
+                `<span class="od-other-name"${t === onlineView.identity ? ' style="color:#1d4ed8;font-weight:700"' : ''}>${esc(t)}</span>`).join('');
+              const mine = onlineView.identity && (assignment.teachers || []).includes(onlineView.identity);
+              const swap = (mine && isVerified()) ? `<span class="swap-link" data-swap-from="${esc(assignment.sessionId)}">申请换班</span>` : '';
+              return `<td class="assignment-cell${mine ? ' od-mine' : ''}">${names}${swap}</td>`;
+            }).join('');
+            const cr = gRows.find(r => r.className === room);
+            return `<tr${gradeIndex && roomIndex === 0 ? ' class="od-grade-start"' : ''}>${roomIndex === 0 ? `<td class="grade-vertical" rowspan="${rooms.length}">${esc(grade)}</td>` : ''}<td class="room-column">${esc(roomDisplayName(room, departmentKey))}</td><td class="classroom-cell">${esc((cr && cr.classroom) || '')}</td>${cells}</tr>`;
+          }).join('');
+          return headRow + body;
+        }).join('');
+        const table = `<div class="template-grade"><table><thead><tr><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headDates}</tr></thead><tbody>${blocks}</tbody></table></div>`;
+        const patrol = patrolNames(departmentKey);
+        return `<div class="template-board"><h2 class="template-title">${esc(year)}年考试监考安排表（${department}）</h2>${table}<div class="template-footer">巡考教师：${patrol.length ? esc(patrol.join('、')) : '暂无'}</div></div>`;
       }
       function renderOnlineBoard() {
         const rows = ((onlineView.board && onlineView.board.data && onlineView.board.data.rows) || []);
-        if (!rows.length) { $('#onlineBoard').innerHTML = '<p class="muted">表里还没有场次。</p>'; return; }
+        const tabs = $('#onlineDeptTabs');
+        if (!rows.length) { tabs.style.display = 'none'; $('#onlineBoard').innerHTML = '<p class="muted">表里还没有场次。</p>'; return; }
         const primary = rows.filter(r => isPrimaryGrade(r.grade));
         const middle = rows.filter(r => !isPrimaryGrade(r.grade));
-        let html = '';
-        if (primary.length) html += buildInvigTable('小学', primary);
-        if (middle.length) html += buildInvigTable('初中', middle);
+        tabs.style.display = 'flex';
+        if (!onlineView.deptTab || (onlineView.deptTab === 'primary' && !primary.length) || (onlineView.deptTab === 'middle' && !middle.length)) {
+          onlineView.deptTab = primary.length ? 'primary' : 'middle';
+        }
+        tabs.querySelectorAll('button[data-od]').forEach(b => b.classList.toggle('active', b.dataset.od === onlineView.deptTab));
+        const cur = onlineView.deptTab === 'primary' ? primary : middle;
+        let html = `<div class="od-pane">${buildOnlineTemplate(onlineView.deptTab, cur)}</div>`;
         // 监考表最下方：展示累计监考次数（跨考试持续累计，新建考试不清零），让老师也能看到
         // 累计次数优先取每行自带的 cum 字段（发布时随表带上，含历史+本次）；
         // 没有 cum 的旧表再回退到服务端 workload。
         const wl = {};
         const wlFromServer = (onlineView.board && onlineView.board.data && onlineView.board.data.workload) || {};
         Object.keys(wlFromServer).forEach(n => { wl[n] = wlFromServer[n]; });
-        ((onlineView.board && onlineView.board.data && onlineView.board.data.rows) || []).forEach(r => {
+        rows.forEach(r => {
           Object.entries(r.cum || {}).forEach(([n, c]) => { if (Number(c) > (wl[n] || 0)) wl[n] = Number(c); });
         });
         const wlEntries = Object.entries(wl).sort((a, b) => b[1] - a[1]);
         if (wlEntries.length) {
-          html += `<div style="margin-top:18px;border-top:1px dashed #d8d7d1;padding-top:12px">
+          html += `<div class="od-workload">
             <div style="font-weight:600;margin-bottom:8px;font-size:13px;color:#374151">累计监考次数（跨考试持续累计，每次新建考试不会清零）</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">` +
             wlEntries.map(([n, c]) => `<span style="display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0">${esc(n)}：${c} 次</span>`).join('') +
@@ -5997,6 +6066,8 @@
         $('#swapToSession').addEventListener('change', updateSwapConflict);
         $('#swapSendBtn').addEventListener('click', () => sendSwap().catch(e => toast('发送失败：' + e.message, 'error')));
         $('#onlineView').addEventListener('click', async e => {
+          const tab = e.target.closest('#onlineDeptTabs button[data-od]');
+          if (tab) { onlineView.deptTab = tab.dataset.od; renderOnlineBoard(); return; }
           const swap = e.target.closest('[data-swap-from]');
           if (swap) { openSwapDialog(swap.dataset.swapFrom); return; }
           const ap = e.target.closest('[data-swap-approve]');
