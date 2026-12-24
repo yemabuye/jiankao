@@ -5052,7 +5052,7 @@
         // 页面切到后台就不刷新，切回来立刻补一次
         poll(boardId, onChange) {
           const tick = () => { if (!document.hidden) onChange(); };
-          const timer = setInterval(tick, 15000);
+          const timer = setInterval(tick, 30000);
           document.addEventListener('visibilitychange', tick);
           return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
         }
@@ -5414,9 +5414,8 @@
         if (!boardId) { showTeacherEmpty(); return; }
         await refreshOnline();
         if (onlineView.stopPoll) onlineView.stopPoll();
-        if (!onlineView.fromStatic) {
-          onlineView.stopPoll = onlineBackend.poll(boardId, () => refreshSwapsOnly());
-        }
+        // 实时模式：定时从云端重读监考表与换班申请，老师换班后其他老师无需手动刷新
+        onlineView.stopPoll = onlineBackend.poll(boardId, () => refreshOnline());
       }
       function hideOnlineView() {
         if (onlineView.stopPoll) { onlineView.stopPoll(); onlineView.stopPoll = null; }
@@ -5426,19 +5425,8 @@
         if (!isTeacherMode()) { setBackendVisible(true); ensureBackendLogin(); }
         if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       }
-      // —— 静态表优先：老师端取表先读同域 board-<id>.json（github.io 国内可直连），读不到再回退 Supabase ——
-      async function fetchBoardStatic(id) {
-        try {
-          const res = await fetch('./board-' + encodeURIComponent(id) + '.json', { cache: 'no-store' });
-          if (!res.ok) return null;
-          const j = await res.json();
-          if (j && j.data && Array.isArray(j.data.rows)) return j;
-          return null;
-        } catch (e) { return null; }
-      }
+      // —— 实时模式：老师端一律直接读云端看板，换班后立即生效，不再读同域静态表 ——
       async function loadBoard(id) {
-        const st = await fetchBoardStatic(id);
-        if (st && st.data && st.data.rows && st.data.rows.length) { onlineView.fromStatic = true; return st; }
         onlineView.fromStatic = false;
         return await onlineBackend.getBoard(id);
       }
