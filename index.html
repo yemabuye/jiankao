@@ -789,8 +789,8 @@
     #onlineBoard .od-pane .template-grade { margin-bottom: 0; border: 0; border-bottom: 2px solid var(--line-strong, #d8ded9); }
     #onlineBoard .od-pane .template-grade:last-child { border-bottom: 0; }
     #onlineBoard .od-pane .template-grade table { width: max-content; min-width: 100%; table-layout: fixed; }
-    #onlineBoard .od-pane .template-grade { --od-w1: 58px; --od-w2: 88px; --od-w3: 118px; --od-head-h: 44px; }
-    #onlineBoard .od-pane .template-grade thead { position: sticky; top: 0; z-index: 8; }
+    #onlineBoard .od-pane .template-grade { --od-w1: 58px; --od-w2: 88px; --od-w3: 118px; --od-exam-w: 145px; --od-head-h: 44px; }
+    #onlineBoard .od-pane .template-grade thead { position: sticky; top: 0; z-index: 8; box-shadow: 0 2px 5px rgba(0,0,0,.05); }
     #onlineBoard .od-pane .template-grade thead tr { height: var(--od-head-h); }
     #onlineBoard .od-pane .template-grade thead th { position: static; background: #edf3ef; white-space: nowrap; padding: 4px; }
     #onlineBoard .od-pane .template-grade .od-subject-row { position: sticky; top: var(--od-head-h); z-index: 7; }
@@ -798,7 +798,7 @@
     #onlineBoard .od-pane .template-grade .od-grade-start td { border-top: 2px solid var(--line-strong, #d8ded9); }
     #onlineBoard .od-pane .template-grade .grade-vertical { position: sticky; left: 0; z-index: 4; width: var(--od-w1); min-width: var(--od-w1); max-width: var(--od-w1); background: var(--brand-soft); }
     #onlineBoard .od-pane .template-grade .room-column { position: sticky; left: var(--od-w1); z-index: 4; width: var(--od-w2); min-width: var(--od-w2); max-width: var(--od-w2); background: #fff; }
-    #onlineBoard .od-pane .template-grade .classroom-cell { position: sticky; left: calc(var(--od-w1) + var(--od-w2)); z-index: 4; width: var(--od-w3); min-width: var(--od-w3); max-width: var(--od-w3); background: #fff; }
+    #onlineBoard .od-pane .template-grade .classroom-cell { position: sticky; left: calc(var(--od-w1) + var(--od-w2)); z-index: 4; width: var(--od-w3); min-width: var(--od-w3); max-width: var(--od-w3); background: #fff; box-shadow: 2px 0 6px rgba(0,0,0,.06); }
     #onlineBoard .od-pane .template-grade thead th.grade-vertical,
     #onlineBoard .od-pane .template-grade thead th.room-column,
     #onlineBoard .od-pane .template-grade thead th.classroom-cell,
@@ -806,12 +806,22 @@
     #onlineBoard .od-pane .template-grade .od-subject-row th.room-column,
     #onlineBoard .od-pane .template-grade .od-subject-row th.classroom-cell { z-index: 10; }
     @media (max-width: 600px) {
-      #onlineBoard .od-pane .template-grade { --od-w1: 44px; --od-w2: 52px; --od-w3: 96px; }
-      #onlineBoard .od-pane .template-grade thead th[colspan] { text-align: left; padding-left: 8px; }
-      #onlineBoard .od-pane .template-grade .grade-vertical { font-size: 13px; }
-      #onlineBoard .od-pane .template-grade .room-column,
-      #onlineBoard .od-pane .template-grade .classroom-cell { font-size: 12px; padding-left: 2px; padding-right: 2px; }
-      #onlineBoard .od-pane .template-grade .exam-cell { min-width: 132px; }
+      #onlineHint { font-size: 12px; line-height: 1.5; margin: 8px 0; }
+      .od-tabs { gap: 4px; padding: 3px; margin-bottom: 8px; }
+      .od-tabs button { min-height: 36px; font-size: 13px; }
+      #onlineBoard .od-pane { max-height: calc(100vh - 190px); }
+      #onlineBoard .od-pane .template-title { font-size: 16px; padding: 12px 10px; }
+      #onlineBoard .od-pane .template-grade { --od-w1: 34px; --od-w2: 40px; --od-w3: 72px; --od-exam-w: 108px; --od-head-h: 38px; }
+      #onlineBoard .od-pane .template-grade thead th[colspan] { text-align: left; padding-left: 6px; font-size: 11.5px; }
+      #onlineBoard .od-pane .template-grade .grade-vertical { font-size: 11px; line-height: 1.15; word-break: break-all; padding: 2px 1px; }
+      #onlineBoard .od-pane .template-grade .room-column { font-size: 12px; font-weight: 700; padding: 2px 1px; }
+      #onlineBoard .od-pane .template-grade .classroom-cell { font-size: 11px; line-height: 1.25; padding: 2px 2px; word-break: break-all; }
+      #onlineBoard .od-pane .template-grade .exam-cell { min-width: var(--od-exam-w); max-width: var(--od-exam-w); width: var(--od-exam-w); padding: 4px 2px; white-space: normal; }
+      #onlineBoard .od-pane .template-grade .od-subject-row th.exam-cell { padding: 3px 2px; }
+      #onlineBoard .od-pane .template-grade .subject-badge { font-size: 10px; line-height: 1.2; white-space: normal; padding: 1px 4px; }
+      #onlineBoard .od-pane .template-grade .od-time { font-size: 10px; line-height: 1.2; margin-top: 2px; }
+      #onlineBoard .od-pane .template-grade .assignment-cell { font-size: 13px; line-height: 1.3; }
+      #onlineBoard .od-pane .template-grade .assignment-cell .swap-link { font-size: 9.5px; }
     }
     #onlineBoard .od-pane .template-grade .od-time { display: inline-block; margin-top: 4px; font-size: 11.5px; color: #55635b; }
     #onlineBoard .od-pane .template-grade .assignment-cell { font-weight: 600; }
@@ -5463,7 +5473,7 @@
         const isT = isTeacherMode();
         $('#onlineBackBtn').style.display = isT ? 'none' : '';
         $('#onlineHint').textContent = isT
-          ? '这是监考表页面：点「小学部 / 初中部」切换查看，向下滚动时科目与时间会一直留在顶部，左右滑动时左侧年级、考场、监考教室固定。想发起换班，先选「我是谁？」填一次手机号后四位验证，再点你自己场次上的「申请换班」即可。'
+          ? '点上方切换小学部 / 初中部；上下滚动科目时间吸顶，左右滑动左侧固定。申请换班需先验证手机号后四位。'
           : '选择你的姓名后，你的场次会高亮显示；填一次手机号后四位完成验证，就能发起和处理换班。';
         $('#onlineView').style.display = 'block';
         $('#onlineAuthBar').style.display = 'none';
@@ -5603,7 +5613,7 @@
             if (!event) return '<th class="exam-cell empty-slot">空</th>';
             return `<th class="exam-cell"><span class="subject-badge ${subjectBadgeClass(event.subject)}">${esc(event.subject)}</span><br><span class="od-time">${esc(event.time)}</span></th>`;
           }).join('');
-          const headRow = `<tr class="od-subject-row"><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headEvents}</tr>`;
+          const headRow = `<tr class="od-subject-row"><th class="grade-vertical"></th><th class="room-column"></th><th class="classroom-cell"></th>${headEvents}</tr>`;
           const body = rooms.map((room, roomIndex) => {
             const cells = globalSlots.map(slot => {
               const assignment = gRows.find(r => r.className === room && slotOf(r) === slot.key);
@@ -5619,7 +5629,8 @@
           }).join('');
           return headRow + body;
         }).join('');
-        const table = `<div class="template-grade"><table><thead><tr><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headDates}</tr></thead><tbody>${blocks}</tbody></table></div>`;
+        const colgroup = `<colgroup><col style="width:var(--od-w1)"><col style="width:var(--od-w2)"><col style="width:var(--od-w3)">${globalSlots.map(() => '<col style="width:var(--od-exam-w)">').join('')}</colgroup>`;
+        const table = `<div class="template-grade"><table>${colgroup}<thead><tr><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headDates}</tr></thead><tbody>${blocks}</tbody></table></div>`;
         const patrol = patrolNames(departmentKey);
         return `<div class="template-board"><h2 class="template-title">${esc(year)}年考试监考安排表（${department}）</h2>${table}<div class="template-footer">巡考教师：${patrol.length ? esc(patrol.join('、')) : '暂无'}</div></div>`;
       }
