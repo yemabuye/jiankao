@@ -1,6 +1,6 @@
 {
  "id": "7faeea43-eae4-4193-a77d-f2fab4d4614c",
- "title": "监考表 2026/12/24",
+ "title": "监考表 2026/12/25",
  "data": {
   "rows": [
    {
@@ -964,13 +964,15 @@
     "sessionId": "mxoaa8xs-9dc4zwx"
    },
    {
-    "cum": {},
+    "cum": {
+     "鲁娜": 6
+    },
     "date": "2026-12-28",
     "time": "08:00-10:30",
     "grade": "七年级",
     "subject": "语文",
     "teachers": [
-     "土蕊"
+     "鲁娜"
     ],
     "className": "005",
     "classroom": "七（4）班",
@@ -1037,15 +1039,13 @@
     "sessionId": "mxoaa8xs-8w8u962"
    },
    {
-    "cum": {
-     "鲁娜": 6
-    },
+    "cum": {},
     "date": "2026-12-29",
     "time": "08:00-10:00",
     "grade": "七年级",
     "subject": "英语",
     "teachers": [
-     "鲁娜"
+     "土蕊"
     ],
     "className": "002",
     "classroom": "七（2）班",
@@ -2132,6 +2132,6 @@
   ],
   "config": {}
  },
- "version": 68,
- "updated_at": "2026-12-24T10:17:34.748+00:00"
+ "version": 69,
+ "updated_at": "2026-12-25T01:08:05.33+00:00"
 }
