@@ -4079,7 +4079,7 @@
         }).join('');
         const patrol = patrolNames(departmentKey);
         const footerParts = [`巡考教师：${patrol.length ? esc(patrol.join('、')) : '暂无'}`];
-        return `<div class="template-board"><h2 class="template-title">${esc(year)}年考试监考安排表（${department}）</h2>${blocks}<div class="template-footer">${footerParts.join('　|　')}</div></div>`;
+        return `<div class="template-board"><h2 class="template-title">${esc(year)}年期末模拟监考表（${department}）</h2>${blocks}<div class="template-footer">${footerParts.join('　|　')}</div></div>`;
       }
 
       // 监考表表头的时间/日期改成可编辑输入框：改完即时写回 state.result / state.sessions
@@ -4659,7 +4659,7 @@
         const totalColumns = Math.max(4, 3 + globalSlots.length);
         const year = state.result[0]?.date?.slice(0,4) || new Date().getFullYear();
         worksheet.mergeCells(1, 1, 1, totalColumns);
-        const title = worksheet.getCell(1,1); title.value = `${year}年考试监考安排表（${department}）`; title.font = { name:'微软雅黑', size:16, bold:true }; title.alignment = { horizontal:'center', vertical:'middle' };
+        const title = worksheet.getCell(1,1); title.value = `${year}年期末模拟监考表（${department}）`; title.font = { name:'微软雅黑', size:16, bold:true }; title.alignment = { horizontal:'center', vertical:'middle' };
         worksheet.getRow(1).height = 30;
         let cursor = 3;
         if (!grades.length) worksheet.getCell(cursor,1).value = `本次无${department}安排`;
@@ -5442,7 +5442,7 @@
         } else {
           $('#onlineCode').style.display = '';
           $('#onlineVerifyBtn').style.display = '';
-          $('#onlineAuthMsg').textContent = '填手机号后四位验证身份，之后就能发起和处理换班';
+          $('#onlineAuthMsg').textContent = '';
         }
       }
 
@@ -5473,7 +5473,7 @@
         const isT = isTeacherMode();
         $('#onlineBackBtn').style.display = isT ? 'none' : '';
         $('#onlineHint').textContent = isT
-          ? '点上方切换小学部 / 初中部；上下滚动科目时间吸顶，左右滑动左侧固定。申请换班需先验证手机号后四位。'
+          ? '点下方切换小学部 / 初中部，左右滑动查看。申请换班需双方教师都填手机号后四位 0000 完成验证后才可以。'
           : '选择你的姓名后，你的场次会高亮显示；填一次手机号后四位完成验证，就能发起和处理换班。';
         $('#onlineView').style.display = 'block';
         $('#onlineAuthBar').style.display = 'none';
@@ -5632,7 +5632,7 @@
         const colgroup = `<colgroup><col style="width:var(--od-w1)"><col style="width:var(--od-w2)"><col style="width:var(--od-w3)">${globalSlots.map(() => '<col style="width:var(--od-exam-w)">').join('')}</colgroup>`;
         const table = `<div class="template-grade"><table>${colgroup}<thead><tr><th class="grade-vertical">年级</th><th class="room-column">考场</th><th class="classroom-cell">监考教室</th>${headDates}</tr></thead><tbody>${blocks}</tbody></table></div>`;
         const patrol = patrolNames(departmentKey);
-        return `<div class="template-board"><h2 class="template-title">${esc(year)}年考试监考安排表（${department}）</h2>${table}<div class="template-footer">巡考教师：${patrol.length ? esc(patrol.join('、')) : '暂无'}</div></div>`;
+        return `<div class="template-board"><h2 class="template-title">${esc(year)}年期末模拟监考表（${department}）</h2>${table}<div class="template-footer">巡考教师：${patrol.length ? esc(patrol.join('、')) : '暂无'}</div></div>`;
       }
       function renderOnlineBoard() {
         const rows = ((onlineView.board && onlineView.board.data && onlineView.board.data.rows) || []);
